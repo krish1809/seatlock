@@ -47,7 +47,9 @@ baseline.
   that request the same seats in opposite order produce zero deadlock errors
   (SQLSTATE 40P01).
 - **N4 Availability query latency.** Listing an event's available seats stays fast with
-  10 million seat rows. Target: TBD, set after it is measured in the index study.
+  10 million seat rows. Target: under 50 ms execution time in `EXPLAIN ANALYZE` at
+  10 million `event_seats` rows. Measured: 17.030 to 17.566 ms across the three index
+  variants (`docs/explain-plans/10M_none.txt`, `10M_plain.txt`, `10M_partial.txt`).
 
 ## 4. Out of scope
 
